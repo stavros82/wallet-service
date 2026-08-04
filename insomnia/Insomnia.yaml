@@ -1,0 +1,299 @@
+type: collection.insomnia.rest/5.0
+schema_version: "5.1"
+name: Wallet gRPC
+meta:
+  id: wrk_e9a39c5e745b48ae9309ed4505d68e7d
+  created: 1785834452753
+  modified: 1785834452753
+  description: ""
+collection:
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: GetBalance — player 1
+    meta:
+      id: greq_4f8e2c7176164ee49e690bfa33aa5cd9
+      created: 1785833230051
+      modified: 1785834935720
+      isPrivate: false
+      description: Returns current balance for player 1 (USD)
+      sortKey: 100
+    body:
+      text: |-
+        {
+          "player_id": 1
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/GetBalance
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: GetBalance — player 2 (EUR)
+    meta:
+      id: greq_bedfa6142f9646bba6200f663199871a
+      created: 1785833230052
+      modified: 1785834523297
+      isPrivate: false
+      description: Returns current balance for player 2 (EUR)
+      sortKey: 110
+    body:
+      text: |-
+        {
+          "player_id": 2
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/GetBalance
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: GetBalance — player 3 (zero balance)
+    meta:
+      id: greq_3fb2074353d64f1db310342a9e662df2
+      created: 1785833230053
+      modified: 1785834543257
+      isPrivate: false
+      description: Player 3 has GBP wallet with zero balance
+      sortKey: 120
+    body:
+      text: |-
+        {
+          "player_id": 3
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/GetBalance
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: GetBalance — player not found (expect NOT_FOUND)
+    meta:
+      id: greq_af209453d1d54c32944758ce368c8fe7
+      created: 1785833230054
+      modified: 1785834957148
+      isPrivate: false
+      description: Expects NOT_FOUND gRPC error
+      sortKey: 130
+    body:
+      text: |-
+        {
+          "player_id": 99999
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/GetBalance
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: Credit — player 1
+    meta:
+      id: greq_c5a816c4f948474ba742a9c85bc4db1a
+      created: 1785833230055
+      modified: 1785834615234
+      isPrivate: false
+      description: Credit 500 USD to player 1. Change transaction_id for a fresh
+        transaction.
+      sortKey: 200
+    body:
+      text: |-
+        {
+          "transaction_id": "txn-credit-001",
+          "player_id": 1,
+          "currency": "USD",
+          "amount": 500,
+          "provider_id": "provider-1"
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/Credit
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: Credit — duplicate (expect duplicate=true)
+    meta:
+      id: greq_72cbf59fbb13431bb0a8a827e50b3fd3
+      created: 1785833230056
+      modified: 1785834627109
+      isPrivate: false
+      description: Same transaction_id as above — must return duplicate=true, no money moves
+      sortKey: 210
+    body:
+      text: |-
+        {
+          "transaction_id": "txn-credit-001",
+          "player_id": 1,
+          "currency": "USD",
+          "amount": 500,
+          "provider_id": "provider-1"
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/Credit
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: Debit — player 1
+    meta:
+      id: greq_f356e60e78e34b64929a3332705089ae
+      created: 1785833230057
+      modified: 1785834642817
+      isPrivate: false
+      description: Debit 100 USD from player 1. Change transaction_id for a fresh
+        transaction.
+      sortKey: 300
+    body:
+      text: |-
+        {
+          "transaction_id": "txn-debit-001",
+          "player_id": 1,
+          "currency": "USD",
+          "amount": 100,
+          "provider_id": "provider-1"
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/Debit
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: Debit — duplicate (expect duplicate=true)
+    meta:
+      id: greq_9dcebeadcb8b464995d6ec49eaa8f16e
+      created: 1785833230058
+      modified: 1785834653694
+      isPrivate: false
+      description: Same transaction_id as above — must return duplicate=true, no money moves
+      sortKey: 310
+    body:
+      text: |-
+        {
+          "transaction_id": "txn-debit-001",
+          "player_id": 1,
+          "currency": "USD",
+          "amount": 100,
+          "provider_id": "provider-1"
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/Debit
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: Debit — insufficient funds (expect FAILED_PRECONDITION)
+    meta:
+      id: greq_47a054e00f7e4442acb8c31ed068c14a
+      created: 1785833230059
+      modified: 1785834665629
+      isPrivate: false
+      description: Amount exceeds balance — expects FAILED_PRECONDITION gRPC error
+      sortKey: 320
+    body:
+      text: |-
+        {
+          "transaction_id": "txn-debit-overdraft",
+          "player_id": 1,
+          "currency": "USD",
+          "amount": 999999999,
+          "provider_id": "provider-1"
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/Debit
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: Debit — currency mismatch (expect INVALID_ARGUMENT)
+    meta:
+      id: greq_b2a9c8c7a5014fc297640bb2dd70a0bc
+      created: 1785833230060
+      modified: 1785834676343
+      isPrivate: false
+      description: Player 1 has USD wallet, sending EUR — expects INVALID_ARGUMENT
+        gRPC error
+      sortKey: 330
+    body:
+      text: |-
+        {
+          "transaction_id": "txn-debit-currency",
+          "player_id": 1,
+          "currency": "EUR",
+          "amount": 100,
+          "provider_id": "provider-1"
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/Debit
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+  - url: "{{ grpc_host }}:{{ grpc_port }}"
+    name: Concurrency — Credit player 1 (Run Collection x10)
+    meta:
+      id: greq_70252f618363441890dc29844814b5ec
+      created: 1785833230061
+      modified: 1785834757377
+      isPrivate: false
+      description: >-
+        Concurrency test via Insomnia Runner.
+
+        Each iteration generates a unique transaction_id using the iteration
+        counter.
+
+        How to run:
+          1. Click Collection Runner (play button at top of collection)
+          2. Select only this request
+          3. Set Iterations to 10, Delay to 0ms
+          4. Click Run
+        Expected: all 10 succeed with unique transaction_ids, balance increases
+        by 500 x 10
+      sortKey: 400
+    body:
+      text: |-
+        {
+          "transaction_id": "txn-concurrent-{{ timestamp }}",
+          "player_id": 1,
+          "currency": "USD",
+          "amount": 500,
+          "provider_id": "provider-1"
+        }
+    protoFileId: pf_06d68a13d5564faaa84cb2cdb808c2bf
+    protoMethodName: /wallet.WalletService/Credit
+    reflectionApi:
+      enabled: true
+      url: ""
+      apiKey: ""
+      module: ""
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_22e5d5f574504f52bbde115c182e00b0
+    created: 1785833230142
+    modified: 1785833230142
+environments:
+  name: Base Environment
+  meta:
+    id: env_ab03aa1107094ba1a3191717b44f32a0
+    created: 1785833230046
+    modified: 1785833230046
+    isPrivate: false
+  data:
+    grpc_host: localhost
+    grpc_port: "9090"
